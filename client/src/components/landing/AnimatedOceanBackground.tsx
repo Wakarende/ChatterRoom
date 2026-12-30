@@ -24,6 +24,9 @@ export const STOPS: SceneStop[] = [
   { horizon: 0.45, spread: 0.85, amp: 0.7, ship: { x: 0.83, size: 0.05, layer: 0 }, shipMobile: { x: 0.8, size: 0.06, layer: 0 }, shipOpacity: 0 },
 ];
  
+// Widest the desktop ship may be, as a share of the screen width
+export const DESKTOP_SHIP_MAX_WIDTH = 0.5;
+
 const LAYERS = [
   { o: 0, a: 7, len: 320, s: 0.45, ph: 0, front: false, fill: ['#2a3b57', '#1c2a42'] },
   { o: 0.07, a: 10, len: 260, s: 0.6, ph: 1.3, front: false, fill: ['#22324b', '#18253a'] },
@@ -151,7 +154,7 @@ export const AnimatedOceanBackground: React.FC<AnimatedOceanBackgroundProps> = (
       const mobile = picture || W <= 760;
       const place = (stop: SceneStop) => {
         const s = mobile ? stop.shipMobile : stop.ship;
-        const size = Math.min(H * s.size, W * (mobile ? 0.8 : 0.5));
+        const size = Math.min(H * s.size, W * (mobile ? 0.8 : DESKTOP_SHIP_MAX_WIDTH));
         const x = W * s.x;
         const L = LAYERS[s.layer];
         const y1 = waveY(L, x - size * 0.3);

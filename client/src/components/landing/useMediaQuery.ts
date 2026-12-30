@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 // Screens that get the full-screen landing page; narrower or shorter screens get the phone layout
-export const DESKTOP_LANDING = '(min-width: 768px) and (min-height: 500px)';
+export const DESKTOP_LANDING = '(min-width: 1024px) and (min-height: 600px)';
 
 /** Whether a media query matches right now, kept up to date as the window changes. */
 export const useMediaQuery = (query: string) => {

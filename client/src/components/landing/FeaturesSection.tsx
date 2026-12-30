@@ -15,13 +15,14 @@ export const TILTS = [-0.8, 0.5, -0.4, 0.6, -0.6, 0.4];
 
 /** Features section: the six main features as mounted artifacts on plaques, laid over the captain's sea chart (drawn by NauticalChartBackdrop). */
 export const FeaturesSection: React.FC = () => (
-  <section className="absolute inset-0 z-10 overflow-hidden">
+  // Plaque padding and the row gap grow from 1rem at 600px tall to 1.5rem at 650px, so three rows of plaques fit
+  <section className="absolute inset-0 z-10 overflow-hidden [--plaque-y:clamp(1rem,1rem_+_(100vh_-_600px)_*_0.16,1.5rem)]">
     <div className="relative flex h-full flex-col justify-center gap-6 px-6 py-10 sm:px-10 md:gap-8 lg:px-14">
       <div className="landing-fade-in" style={{ animationDelay: '0ms' }}>
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-400">Features</p>
         <h2 className="mt-3 text-4xl font-extrabold leading-none tracking-tight sm:text-5xl">Private by design, not by promise.</h2>
       </div>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-x-5 sm:gap-y-6 xl:grid-cols-3 xl:gap-x-6 xl:gap-y-7">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-x-5 sm:gap-y-[var(--plaque-y)] xl:grid-cols-3 xl:gap-x-6 xl:gap-y-7">
         {FEATURES.map((feature, i) => (
           <div key={feature.title} className={`landing-plaque-in ${i % 3 === 1 ? 'xl:mt-8' : ''}`} style={{ animationDelay: `${120 + i * 80}ms` }}>
             <div style={{ transform: `rotate(${TILTS[i]}deg)` }}>

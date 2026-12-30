@@ -43,7 +43,7 @@ export const ArtifactPlaque: React.FC<ArtifactPlaqueProps> = ({ artifact, number
           ))}
         </svg>
 
-        <div className="relative flex items-center gap-4 px-5 py-3 sm:py-5 md:gap-5 md:px-7 md:py-6">
+        <div className="relative flex items-center gap-4 px-5 py-3 sm:py-5 md:gap-5 md:px-7 md:py-[var(--plaque-y,1.5rem)]">
           {/* Brass ring the object is mounted in */}
           <div className="relative h-12 w-12 shrink-0 sm:h-16 sm:w-16 md:h-20 md:w-20">
             <svg viewBox="0 0 80 80" className="absolute inset-0 h-full w-full" aria-hidden="true">

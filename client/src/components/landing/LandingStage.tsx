@@ -110,7 +110,8 @@ export const LandingStage: React.FC<LandingStageProps> = ({ section, onNavigate,
   }, [section, run]);
 
   return (
-    <div className="relative h-screen w-full overflow-hidden bg-[#0B111A] text-slate-100 supports-[height:100dvh]:h-[100dvh]">
+    // Clipping instead of hiding overflow leaves no scroll container, so focusing a control near an edge cannot scroll the stage
+    <div className="relative h-screen w-full overflow-hidden bg-[#0B111A] text-slate-100 supports-[height:100dvh]:h-[100dvh] supports-[overflow:clip]:overflow-clip">
       <AnimatedOceanBackground section={seaStop} />
 
       {/* Home: header and hero over the full-screen sea */}

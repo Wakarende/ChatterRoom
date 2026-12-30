@@ -22,12 +22,18 @@ afterEach(() => {
 });
 
 describe('Landing page: desktop or phone layout by screen size', () => {
-  // The desktop layout needs a screen at least 768px wide AND at least 500px tall
+  // The desktop layout needs a screen at least 1024px wide AND at least 600px tall
   it.each([
     { screen: 'narrowest supported phone', width: 360, height: 640 },
-    { screen: 'widest phone width', width: 767, height: 900 },
-    { screen: 'tall enough but one pixel short of desktop height', width: 1024, height: 499 },
     { screen: 'phone turned sideways', width: 844, height: 390 },
+    { screen: 'short tablet-width window', width: 768, height: 500 },
+    { screen: 'tablet held upright', width: 768, height: 1024 },
+    { screen: 'tall tablet held upright', width: 820, height: 1180 },
+    { screen: 'short mid-width window', width: 900, height: 600 },
+    { screen: 'one pixel narrower than desktop', width: 1023, height: 768 },
+    { screen: 'one pixel narrower than desktop at desktop height', width: 1023, height: 600 },
+    { screen: 'one pixel shorter than desktop', width: 1024, height: 599 },
+    { screen: 'wide window one pixel shorter than desktop', width: 1280, height: 599 },
   ])('shows the phone layout on a $screen ($width x $height)', ({ width, height }) => {
     setUpLandingBrowser({ width, height });
     renderLanding();
@@ -37,7 +43,8 @@ describe('Landing page: desktop or phone layout by screen size', () => {
   });
 
   it.each([
-    { screen: 'smallest desktop screen', width: 768, height: 500 },
+    { screen: 'smallest desktop screen', width: 1024, height: 600 },
+    { screen: 'short laptop', width: 1280, height: 650 },
     { screen: 'laptop', width: 1440, height: 900 },
   ])('shows the desktop layout on a $screen ($width x $height)', ({ width, height }) => {
     setUpLandingBrowser({ width, height });

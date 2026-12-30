@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { Home } from '../src/pages/Home';
+import { DESKTOP_LANDING } from '../src/components/landing/useMediaQuery';
 import { setUpLandingBrowser } from './landingTestEnv';
 
 const WIDTH = 1440;
@@ -33,7 +34,7 @@ const setReducedMotion = (reduced: boolean) => {
  */
 const setUpOceanBrowser = () => {
   setUpLandingBrowser({ width: WIDTH, height: HEIGHT });
-  const desktop = window.matchMedia('(min-width: 768px) and (min-height: 500px)').matches;
+  const desktop = window.matchMedia(DESKTOP_LANDING).matches;
   vi.stubGlobal('matchMedia', (query: string) => ({
     get matches() {
       return query === REDUCED_MOTION ? motionPreference.reduced : desktop;
