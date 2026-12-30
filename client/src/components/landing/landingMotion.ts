@@ -2,7 +2,6 @@
 export const EASE = 'cubic-bezier(0.65, 0, 0.35, 1)';
 export const CONTENT_EXIT_MS = 420; // outgoing heading, text and props leave
 export const BACKDROP_MS = 760; // one background turns into the next
-export const RAIL_SLIDE_MS = 700; // side rails slide in or out (kept in step with the CSS in SideRailNav)
 
 /** Controls for a section background that covers the sea: its reveal, the same motion reversed, and an instant switch. */
 export interface BackdropHandle {
