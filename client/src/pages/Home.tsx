@@ -1,22 +1,12 @@
-import React, {useState} from 'react';
-import { useNavigate} from 'react-router-dom';
-import { LandingStage } from '../components/landing/LandingStage';
-import { MobileLanding } from '../components/landing/mobile/MobileLanding';
-import { DESKTOP_LANDING, useMediaQuery } from '../components/landing/useMediaQuery';
-
-
-/**
- * Generates a cryptographically random hex string to use as a room key.
- * @param length - Number of random bytes (default 32 for 256-bit key)
- * @returns Hex-encoded random string
- */
-const generateRandomKey = (length = 32): string => {
-  const bytes = new Uint8Array(length);
-  crypto.getRandomValues(bytes);
-  return Array.from(bytes)
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('');
-};
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { generateRoomKey } from "@chatterroom/crypto";
+import { LandingStage } from "../components/landing/LandingStage";
+import { MobileLanding } from "../components/landing/mobile/MobileLanding";
+import {
+  DESKTOP_LANDING,
+  useMediaQuery,
+} from "../components/landing/useMediaQuery";
 
 /**
  * Generates a random room ID.
@@ -26,8 +16,25 @@ const generateRoomId = (): string => {
   const bytes = new Uint8Array(8);
   crypto.getRandomValues(bytes);
   return Array.from(bytes)
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('');
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+};
+
+/**
+ * Builds the path for a freshly created room.
+ *
+ * The room key is 32 random bytes encoded as 43 unpadded base64url
+ * characters (`generateRoomKey()`, #57/#60) and carried in the URL hash
+ * fragment, so it is never sent to the server. The room side
+ * (`resolveRoomKey` in `useCrypto`) accepts this format as well as legacy
+ * 64-char hex links.
+ *
+ * @returns A `/room/<id>#<base64url-key>` path
+ */
+export const createRoomPath = async (): Promise<string> => {
+  const roomId = generateRoomId();
+  const key = await generateRoomKey();
+  return `/room/${roomId}#${key}`;
 };
 
 /**
@@ -44,15 +51,16 @@ export const Home: React.FC = () => {
   // Full-screen sections require both the minimum viewport width and height.
   const desktop = useMediaQuery(DESKTOP_LANDING);
 
-
-  const handleCreateRoom = () => {
-    const roomId = generateRoomId();
-    const key = generateRandomKey();
-    navigate(`/room/${roomId}#${key}`);
+  const handleCreateRoom = async () => {
+    navigate(await createRoomPath());
   };
 
   return desktop ? (
-    <LandingStage section={section} onNavigate={setSection} onCreateRoom={handleCreateRoom} />
+    <LandingStage
+      section={section}
+      onNavigate={setSection}
+      onCreateRoom={handleCreateRoom}
+    />
   ) : (
     <MobileLanding onCreateRoom={handleCreateRoom} />
   );
