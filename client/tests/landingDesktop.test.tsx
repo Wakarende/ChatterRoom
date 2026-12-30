@@ -1,8 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { Home } from '../src/pages/Home';
+import { STACK } from '../src/components/landing/TechStackSection';
 import { setUpLandingBrowser } from './landingTestEnv';
 
 const REPO_URL = 'https://github.com/PiratesOfDevs/ChatterRoom';
@@ -126,6 +127,67 @@ describe('Landing page (desktop): side navigation', () => {
     fireEvent.click(screen.getByRole('button', { name: 'ChatterRoom, back to the start' }));
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Welcome to ChatterRoom' })).toBeTruthy();
+  });
+});
+
+describe('Landing page (desktop): keyboard focus', () => {
+  it('moves focus to the About heading after How it works', async () => {
+    renderLanding();
+    const explore = screen.getByRole('button', { name: /how it works/i });
+    explore.focus();
+
+    fireEvent.click(explore);
+
+    const heading = await screen.findByRole('heading', { name: SECTION_HEADINGS[1] });
+    await waitFor(() => expect(document.activeElement).toBe(heading));
+  });
+
+  it('keeps focus on the side nav button that was used', async () => {
+    renderLanding();
+    fireEvent.click(screen.getByRole('button', { name: /how it works/i }));
+    await screen.findByRole('heading', { name: SECTION_HEADINGS[1] });
+    navButton('Features').focus();
+
+    await goTo('Features');
+
+    expect(document.activeElement).toBe(navButton('Features'));
+  });
+
+  it('moves focus to the hero heading when the side rails close on the way back', async () => {
+    renderLanding();
+    fireEvent.click(screen.getByRole('button', { name: /how it works/i }));
+    await screen.findByRole('heading', { name: SECTION_HEADINGS[1] });
+    navButton('Home').focus();
+
+    fireEvent.click(navButton('Home'));
+
+    const heading = await screen.findByRole('heading', { level: 1, name: SECTION_HEADINGS[0] });
+    await waitFor(() => expect(document.activeElement).toBe(heading));
+  });
+
+  it('leaves focus alone when the page first opens', () => {
+    renderLanding();
+
+    expect(document.activeElement).toBe(document.body);
+  });
+});
+
+describe('Landing page (desktop): Tech stack for screen readers', () => {
+  it('lists every part of the repo with its tools, and keeps the annotated blueprint as one image', async () => {
+    renderLanding();
+    fireEvent.click(screen.getByRole('button', { name: /how it works/i }));
+    await screen.findByRole('heading', { name: SECTION_HEADINGS[1] });
+    await goTo('Tech stack');
+
+    const section = screen.getByRole('heading', { name: SECTION_HEADINGS[3] }).closest('section') as HTMLElement;
+    const parts = within(section).getAllByRole('listitem');
+    expect(parts).toHaveLength(STACK.length);
+    STACK.forEach((note, i) => {
+      expect(parts[i].textContent).toContain(note.folder);
+      expect(parts[i].textContent).toContain(note.name);
+      note.tools.flat().forEach((tool) => expect(parts[i].textContent).toContain(tool));
+    });
+    expect(within(section).getByRole('img', { name: /tech stack annotated/i })).toBeTruthy();
   });
 });
 

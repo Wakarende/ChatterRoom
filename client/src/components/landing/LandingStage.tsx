@@ -47,6 +47,7 @@ export const LandingStage: React.FC<LandingStageProps> = ({ section, onNavigate,
   const target = useRef(section);
   const settledAt = useRef(section);
   const running = useRef(false);
+  const arrived = useRef(false);
   target.current = section;
 
   const backdrop = (level: number) => (level === 2 ? chart.current : level === 3 ? blueprint.current : level === 4 ? timber.current : null);
@@ -80,6 +81,7 @@ export const LandingStage: React.FC<LandingStageProps> = ({ section, onNavigate,
       if (fromLevel === 0) setSeaStop(to);
       setRailsShown(to !== 0);
       if (to === from) {
+        arrived.current = true;
         setContent(to);
         continue;
       }
@@ -100,7 +102,10 @@ export const LandingStage: React.FC<LandingStageProps> = ({ section, onNavigate,
       settledAt.current = to;
 
       // Phase 3: incoming content arrives, unless the visitor has already moved on
-      if (target.current === to) setContent(to);
+      if (target.current === to) {
+        arrived.current = true;
+        setContent(to);
+      }
     }
     running.current = false;
   }, []);
@@ -108,6 +113,16 @@ export const LandingStage: React.FC<LandingStageProps> = ({ section, onNavigate,
   useEffect(() => {
     run();
   }, [section, run]);
+
+  // A section change unmounts the control that started it, or makes the rail holding it inert, which drops focus to the
+  // page body. The arriving section's heading takes focus instead, unless the visitor has already focused something else.
+  useEffect(() => {
+    if (!arrived.current) return;
+    arrived.current = false;
+    const focused = document.activeElement;
+    if (focused && focused !== document.body && !focused.closest('[inert]')) return;
+    contentRef.current?.querySelector<HTMLElement>('h1, h2')?.focus({ preventScroll: true });
+  }, [content]);
 
   return (
     // Clipping instead of hiding overflow leaves no scroll container, so focusing a control near an edge cannot scroll the stage

@@ -79,8 +79,16 @@ describe('Landing page (phone): hero and menu', () => {
     expect(screen.getByRole('button', { name: 'Close menu' }).getAttribute('aria-expanded')).toBe('true');
     const sections = within(screen.getByRole('navigation', { name: 'Sections' })).getAllByRole('button');
     expect(sections.map((button) => button.textContent)).toEqual(['Home', 'About', 'Features', 'Tech stack', 'Crew']);
-    const github = screen.getAllByRole('link', { name: 'ChatterRoom on GitHub' });
-    github.forEach((link) => expect(link.getAttribute('href')).toBe('https://github.com/PiratesOfDevs/ChatterRoom'));
+    const github = screen.getByRole('link', { name: 'View on GitHub' });
+    expect(github.getAttribute('href')).toBe('https://github.com/PiratesOfDevs/ChatterRoom');
+  });
+
+  it('keeps only list items inside the menu list', () => {
+    setUpLandingBrowser({ width: 390, height: 844 });
+    renderLanding();
+
+    const list = within(screen.getByRole('navigation', { name: 'Sections' })).getByRole('list');
+    expect([...list.children].map((child) => child.tagName)).toEqual(['LI', 'LI', 'LI', 'LI', 'LI']);
   });
 
   it('closes the menu after a section is picked', () => {

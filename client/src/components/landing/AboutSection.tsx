@@ -21,7 +21,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onTryIt }) => (
       <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-400">What is ChatterRoom?</p>
       {/* Sized (3rem from 1440px wide) and balanced so both lines end before the moon at 80vw. Up to 720px tall the heading is
           level with the moon, so it always takes two lines and grows more slowly. */}
-      <h2 className="mt-3 text-balance text-4xl font-extrabold leading-none tracking-tight sm:text-[length:clamp(2.25rem,3.34vw,3rem)] [@media(max-height:720px)]:max-w-[8em] [@media(max-height:720px)]:text-[length:clamp(2.25rem,3.2vw,3rem)]">Chat that sinks without a trace.</h2>
+      <h2 tabIndex={-1} className="mt-3 text-balance text-4xl font-extrabold leading-none tracking-tight sm:text-[length:clamp(2.25rem,3.34vw,3rem)] [@media(max-height:720px)]:max-w-[8em] [@media(max-height:720px)]:text-[length:clamp(2.25rem,3.2vw,3rem)] focus:outline-none">Chat that sinks without a trace.</h2>
     </div>
     <p className="landing-fade-in mt-[calc(var(--about-gap)*1.25)] max-w-xl text-lg text-slate-300" style={{ animationDelay: '280ms' }}>
       ChatterRoom is an end-to-end encrypted, zero-storage chat. Open a room, share the link, talk. Messages are

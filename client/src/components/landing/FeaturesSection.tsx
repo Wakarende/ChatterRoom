@@ -20,7 +20,7 @@ export const FeaturesSection: React.FC = () => (
     <div className="relative flex h-full flex-col justify-center gap-6 px-6 py-10 sm:px-10 md:gap-8 lg:px-14">
       <div className="landing-fade-in" style={{ animationDelay: '0ms' }}>
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-400">Features</p>
-        <h2 className="mt-3 text-4xl font-extrabold leading-none tracking-tight sm:text-5xl">Private by design, not by promise.</h2>
+        <h2 tabIndex={-1} className="mt-3 text-4xl font-extrabold leading-none tracking-tight sm:text-5xl focus:outline-none">Private by design, not by promise.</h2>
       </div>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-x-5 sm:gap-y-[var(--plaque-y)] xl:grid-cols-3 xl:gap-x-6 xl:gap-y-7">
         {FEATURES.map((feature, i) => (

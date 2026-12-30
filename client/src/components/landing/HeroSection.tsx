@@ -25,7 +25,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSetSail, onExplore }
       Encrypted chat · open source
     </p>
     {/* "ChatterRoom" is about 6.3em wide, so this size fits it between the 6rem left padding and the column's right edge */}
-    <h1 style={{ animationDelay: '90ms' }} className="landing-fade-in mt-5 text-5xl font-extrabold leading-[0.92] tracking-tight text-slate-50 sm:text-7xl lg:text-[length:clamp(3rem,(var(--hero-column)_-_6rem)_/_6.3,5.5rem)]">
+    <h1 tabIndex={-1} style={{ animationDelay: '90ms' }} className="landing-fade-in mt-5 text-5xl font-extrabold leading-[0.92] tracking-tight text-slate-50 sm:text-7xl lg:text-[length:clamp(3rem,(var(--hero-column)_-_6rem)_/_6.3,5.5rem)] focus:outline-none">
       Welcome to
       <br />
       ChatterRoom

@@ -122,22 +122,22 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({ active, onNavigate, 
           className={`pointer-events-auto border-b border-slate-800 bg-[#0f1724] px-[max(1.5rem,env(safe-area-inset-left))] pb-6 pt-4 transition-transform duration-[450ms] motion-reduce:transition-none ${open ? 'translate-y-0' : '-translate-y-full'}`}
           style={{ transitionTimingFunction: EASE }}
         >
-          <nav aria-label="Sections">
-            <ul ref={listRef} className="relative">
-              {/* Winding dashed route through the voyage markers */}
-              <svg className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
-                {route.map((leg) => (
-                  <path
-                    key={leg.d}
-                    d={leg.d}
-                    pathLength={leg.periods * (DASH + GAP)}
-                    fill="none"
-                    strokeWidth="2"
-                    strokeDasharray={`${DASH} ${GAP}`}
-                    className="stroke-slate-600"
-                  />
-                ))}
-              </svg>
+          <nav aria-label="Sections" className="relative">
+            {/* Winding dashed route through the voyage markers */}
+            <svg className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
+              {route.map((leg) => (
+                <path
+                  key={leg.d}
+                  d={leg.d}
+                  pathLength={leg.periods * (DASH + GAP)}
+                  fill="none"
+                  strokeWidth="2"
+                  strokeDasharray={`${DASH} ${GAP}`}
+                  className="stroke-slate-600"
+                />
+              ))}
+            </svg>
+            <ul ref={listRef}>
               {NAV_ITEMS.map((label, i) => {
                 const current = active === i;
                 return (
@@ -169,7 +169,7 @@ export const MobileNavbar: React.FC<MobileNavbarProps> = ({ active, onNavigate, 
             </ul>
           </nav>
           <div className="mt-5 border-t border-slate-800 pt-5">
-            <WoodenButton variant="signboard" href={REPO_URL} aria-label="ChatterRoom on GitHub">
+            <WoodenButton variant="signboard" href={REPO_URL}>
               <GitHubMark className="h-5 w-5" />
               View on GitHub
             </WoodenButton>

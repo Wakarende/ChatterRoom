@@ -159,10 +159,11 @@ export const TechStackSection: React.FC = () => {
       <div className="relative flex h-full flex-col gap-4 px-6 pb-6 pt-8 sm:px-10 lg:px-14">
         <div className="landing-fade-in" style={{ animationDelay: '0ms' }}>
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-400">Tech stack</p>
-          <h2 className="mt-3 text-4xl font-extrabold leading-none tracking-tight sm:text-5xl">How the ship is built.</h2>
+          <h2 tabIndex={-1} className="mt-3 text-4xl font-extrabold leading-none tracking-tight sm:text-5xl focus:outline-none">How the ship is built.</h2>
         </div>
 
         {/* Wide screens: the artwork with annotations written around it */}
+        {/* Chrome exposes text inside an SVG image to screen readers, so the annotations are hidden here and read from the list below */}
         <svg viewBox="-560 -20 2620 1500" className="hidden min-h-0 w-full flex-1 xl:block" role="img" aria-label="Blueprint of the ChatterRoom ship with the tech stack annotated on its parts">
           <ShipArt active={active} onHover={setActive} id="bp-wide" />
           {STACK.map((note, i) => {
@@ -174,7 +175,7 @@ export const TechStackSection: React.FC = () => {
             // Connector grows from the ship part out to its marker
             const connector = `M${px} ${py} L${left ? mx + 22 : mx - 22} ${my}`;
             return (
-              <g key={note.folder} {...hover(note.part)} className="cursor-default">
+              <g key={note.folder} {...hover(note.part)} className="cursor-default" aria-hidden="true">
                 <path
                   d={connector}
                   pathLength={1}
@@ -212,14 +213,14 @@ export const TechStackSection: React.FC = () => {
               </g>
             );
           })}
-          <text x={ART_W / 2} y={1468} textAnchor="middle" fontSize="20" letterSpacing="6" fill="#7f93b3" fontFamily={MONO} className="landing-fade-in" style={{ animationDelay: '500ms' }}>
+          <text x={ART_W / 2} y={1468} aria-hidden="true" textAnchor="middle" fontSize="20" letterSpacing="6" fill="#7f93b3" fontFamily={MONO} className="landing-fade-in" style={{ animationDelay: '500ms' }}>
             THE CHATTERROOM · SHEER AND SAIL PLAN · SHEET 04 OF 05
           </text>
         </svg>
 
         {/* Narrower screens: the artwork on its own, numbered, with the annotations listed below it */}
         <CompactPlan viewBox={`-20 -20 ${ART_W + 40} ${ART_H + 40}`} className="xl:hidden" active={active} onHover={setActive} id="bp-compact" />
-        <ol className="grid shrink-0 grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2 xl:hidden">
+        <ol className="grid shrink-0 grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2 xl:sr-only">
           {STACK.map((note, i) => (
             <li key={note.folder} {...hover(note.part)} className="landing-fade-in flex gap-3" style={{ animationDelay: `${1000 + i * 120}ms` }}>
               <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full border border-amber-400 font-mono text-xs font-bold text-amber-400">{i + 1}</span>

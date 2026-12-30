@@ -88,7 +88,7 @@ export const CrewSection: React.FC = () => {
         <div className="landing-fade-in flex flex-wrap items-end justify-between gap-4" style={{ animationDelay: '0ms' }}>
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-amber-400">Crew</p>
-            <h2 className="mt-3 text-4xl font-extrabold leading-none tracking-tight sm:text-5xl">The crew who built it.</h2>
+            <h2 tabIndex={-1} className="mt-3 text-4xl font-extrabold leading-none tracking-tight sm:text-5xl focus:outline-none">The crew who built it.</h2>
           </div>
           {pages > 1 && (
             <nav className="flex items-center gap-3" aria-label="Crew pages">
